@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PMnutribowl — Healthy • Fresh • Fuel | Kukatpally</title>
+  <link rel="icon" type="image/png" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
@@ -11,7 +12,6 @@
       --theme-bg: #1A4329;
       --theme-accent: #EAB308;
       --theme-soft: #255938;
-      --text-light: #FFFFFF;
       --paper: #F8FAF6;
       --ink: #121814;
       --muted: #525E56;
@@ -35,15 +35,16 @@
     .brand {
       display: inline-flex; align-items: center; gap: 10px;
       background: rgba(255,255,255,0.14); backdrop-filter: blur(12px);
-      padding: 8px 14px; border-radius: 50px;
+      padding: 6px 14px 6px 6px; border-radius: 50px;
       border: 1px solid rgba(255,255,255,0.25);
       color: #fff; text-decoration: none;
     }
     .brand-dot {
-      width: 32px; height: 32px; border-radius: 50%;
-      background: #fff; color: #1A4329; font-weight: 800; font-size: 12px;
-      display: grid; place-items: center;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: #fff; overflow: hidden;
+      display: grid; place-items: center; flex-shrink: 0;
     }
+    .brand-dot img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .brand strong { font-size: 15px; letter-spacing: -0.2px; }
 
     .nav-right { display: flex; align-items: center; gap: 10px; }
@@ -66,7 +67,7 @@
       padding: 2px 8px; border-radius: 20px; font-size: 11px;
     }
 
-    /* DYNAMIC COLOR-CHANGING HERO (SIP THEORY STYLE) */
+    /* DYNAMIC COLOR-CHANGING HERO */
     .hero {
       min-height: 100vh;
       background: radial-gradient(circle at 50% 42%, var(--theme-soft) 0%, var(--theme-bg) 72%);
@@ -77,20 +78,14 @@
       overflow: hidden;
       transition: background 0.65s ease;
     }
-
-    /* Giant Background Watermark Text */
     .bg-word {
-      position: absolute;
-      top: 50%; left: 50%;
+      position: absolute; top: 50%; left: 50%;
       transform: translate(-50%, -50%);
       font-family: 'Anton', sans-serif;
       font-size: clamp(72px, 16vw, 220px);
       letter-spacing: 2px;
       color: rgba(255,255,255,0.06);
-      white-space: nowrap;
-      pointer-events: none;
-      user-select: none;
-      transition: opacity 0.4s ease;
+      white-space: nowrap; pointer-events: none; user-select: none;
     }
 
     .hero-grid {
@@ -102,7 +97,6 @@
       .hero-grid { grid-template-columns: 1fr 1.15fr 0.95fr; gap: 36px; }
     }
 
-    /* Left Copy */
     .hero-copy .eyebrow {
       display: inline-block; font-size: 11px; font-weight: 800;
       text-transform: uppercase; letter-spacing: 1.5px;
@@ -123,9 +117,7 @@
       display: flex; flex-wrap: wrap; gap: 10px;
       font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.92);
     }
-    .hero-meta span {
-      background: rgba(0,0,0,0.18); padding: 6px 12px; border-radius: 8px;
-    }
+    .hero-meta span { background: rgba(0,0,0,0.18); padding: 6px 12px; border-radius: 8px; }
 
     /* Center Floating 3D Image */
     .hero-stage {
@@ -152,10 +144,7 @@
       border-radius: 24px; padding: 22px;
       box-shadow: 0 24px 48px rgba(0,0,0,0.22);
     }
-    .cust-head {
-      display: flex; justify-content: space-between; align-items: baseline;
-      margin-bottom: 14px;
-    }
+    .cust-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
     .cust-head span { font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; opacity: 0.85; }
     .cust-price { font-size: 26px; font-weight: 800; }
     .cust-price s { font-size: 14px; opacity: 0.6; margin-right: 6px; font-weight: 500; }
@@ -166,22 +155,21 @@
       color: #fff; padding: 10px 8px; border-radius: 12px; cursor: pointer;
       font-size: 13px; font-weight: 700; transition: all 0.2s;
     }
-    .size-pill.active {
-      background: #fff; color: #121814; border-color: #fff;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.16);
-    }
+    .size-pill.active { background: #fff; color: #121814; border-color: #fff; box-shadow: 0 6px 16px rgba(0,0,0,0.16); }
 
-    .cust-note {
-      font-size: 12px; color: rgba(255,255,255,0.85);
-      margin-bottom: 16px; line-height: 1.5;
-    }
+    .cust-note { font-size: 12px; color: rgba(255,255,255,0.85); margin-bottom: 16px; line-height: 1.5; }
     .add-hero-btn {
       width: 100%; background: #fff; color: #121814; border: none;
       padding: 14px; border-radius: 14px; font-size: 14px; font-weight: 800;
-      cursor: pointer; transition: transform 0.15s;
+      cursor: pointer; transition: all 0.2s;
       box-shadow: 0 8px 20px rgba(0,0,0,0.2);
     }
-    .add-hero-btn:active { transform: scale(0.98); }
+    .add-hero-btn.added { background: #22C55E; color: #052E16; }
+    .view-cart-link {
+      display: block; text-align: center; margin-top: 10px;
+      color: rgba(255,255,255,0.9); font-size: 12px; font-weight: 700;
+      text-decoration: underline; cursor: pointer; background: none; border: none; width: 100%;
+    }
 
     /* Bottom Thumbnail Switcher */
     .switcher {
@@ -206,16 +194,13 @@
     .sec-head h2 { font-family: 'Fraunces', serif; font-size: clamp(30px, 4vw, 44px); margin: 6px 0 10px; }
     .sec-head p { font-size: 14px; color: var(--muted); }
 
-    .menu-grid {
-      display: grid; grid-template-columns: 1fr; gap: 24px;
-    }
+    .menu-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
     @media (min-width: 640px) { .menu-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1000px) { .menu-grid { grid-template-columns: repeat(3, 1fr); } }
 
     .m-card {
       border-radius: 26px; padding: 24px 20px 20px; color: #fff;
-      position: relative; overflow: hidden;
-      display: flex; flex-direction: column;
+      position: relative; overflow: hidden; display: flex; flex-direction: column;
       box-shadow: 0 18px 36px -14px rgba(0,0,0,0.22);
       transition: transform 0.25s ease;
     }
@@ -223,7 +208,7 @@
     .m-card img {
       width: 100%; height: 190px; object-fit: contain;
       filter: drop-shadow(0 18px 20px rgba(0,0,0,0.32));
-      margin-bottom: 14px; transition: transform 0.35s ease;
+      margin-bottom: 14px; transition: transform 0.35s ease; cursor: pointer;
     }
     .m-card:hover img { transform: scale(1.06) rotate(-2deg); }
     .m-card h3 { font-family: 'Fraunces', serif; font-size: 22px; margin-bottom: 6px; }
@@ -233,23 +218,48 @@
     .m-btn {
       background: #fff; color: #121814; border: none;
       padding: 9px 16px; border-radius: 30px; font-size: 12px; font-weight: 800;
-      cursor: pointer;
+      cursor: pointer; transition: transform 0.15s;
     }
+    .m-btn:active { transform: scale(0.95); }
+
+    /* STEP-BY-STEP ORDER PROCESS */
+    .process-band { background: #EEF3EC; border-top: 1px solid #DDE5DA; border-bottom: 1px solid #DDE5DA; }
+    .steps-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 720px) { .steps-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1000px) { .steps-grid { grid-template-columns: repeat(4, 1fr); } }
+    .step-card {
+      background: #fff; border-radius: 22px; padding: 24px 20px;
+      border: 1px solid #E2E8DF;
+      box-shadow: 0 12px 24px -14px rgba(17,66,40,0.14);
+    }
+    .step-num {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: #1A4329; color: #fff; font-weight: 800; font-size: 14px;
+      display: grid; place-items: center; margin-bottom: 14px;
+    }
+    .step-card h3 { font-family: 'Fraunces', serif; font-size: 19px; margin-bottom: 6px; color: #121814; }
+    .step-card p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: #121814; color: #fff; padding: 12px 20px; border-radius: 50px;
+      font-size: 13px; font-weight: 700; z-index: 90;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.28);
+      opacity: 0; pointer-events: none; transition: all 0.3s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     /* Footer */
     footer {
       background: #0F2317; color: #D1E7D8; text-align: center;
-      padding: 46px 20px 30px; font-size: 13px; line-height: 1.8;
+      padding: 46px 20px 34px; font-size: 13px; line-height: 1.9;
     }
-    footer strong { color: #fff; font-family: 'Fraunces', serif; font-size: 22px; display: block; }
+    footer strong { color: #fff; font-family: 'Fraunces', serif; font-size: 22px; display: block; margin-bottom: 4px; }
     footer a { color: #FCD34D; text-decoration: none; font-weight: 700; }
-    .credit { margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.12); font-size: 12px; opacity: 0.85; }
 
     /* Cart Drawer */
-    .overlay {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.55);
-      display: none; justify-content: flex-end; z-index: 100;
-    }
+    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none; justify-content: flex-end; z-index: 100; }
     .overlay.open { display: flex; }
     .drawer {
       background: #fff; width: 100%; max-width: 430px; height: 100%;
@@ -265,7 +275,7 @@
     .gps-status { font-size: 12px; font-weight: 600; color: #1A4329; margin-bottom: 10px; word-break: break-all; }
     .fg { margin-bottom: 10px; }
     .fg label { display: block; font-size: 12px; font-weight: 700; color: #4B5563; margin-bottom: 4px; }
-    .fg input, .fg textarea { width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid #E5E7EB; font-size: 13px; }
+    .fg input, .fg textarea, .fg select { width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid #E5E7EB; font-size: 13px; background: #fff; }
     .c-list { flex: 1; border-top: 1px solid #E5E7EB; border-bottom: 1px solid #E5E7EB; padding: 12px 0; margin: 12px 0; }
     .c-line { display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin-bottom: 10px; }
     .qty-s { display: inline-flex; align-items: center; gap: 8px; background: #F3F4F6; padding: 4px 8px; border-radius: 8px; }
@@ -278,11 +288,12 @@
 
   <header class="nav">
     <a href="#top" class="brand">
-      <div class="brand-dot">PM</div>
+      <div class="brand-dot"><img src="logo.png" alt="PMnutribowl Logo" /></div>
       <strong>PMnutribowl</strong>
     </a>
     <div class="nav-right">
-      <a href="#menu" class="nav-link">Full Menu</a>
+      <a href="#menu" class="nav-link">Menu</a>
+      <a href="#process" class="nav-link">How It Works</a>
       <button class="cart-pill" onclick="openDrawer()">
         🛒 Cart <span class="c-badge" id="navCount">0</span>
       </button>
@@ -291,11 +302,11 @@
 
   <!-- INTERACTIVE COLOR-CHANGING HERO -->
   <section class="hero" id="top">
-    <div class="bg-word" id="bgWord">NUTRIBOWL</div>
+    <div class="bg-word" id="bgWord">OAT BOWL</div>
 
     <div class="hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow">⏰ Order by 10 PM for morning delivery</span>
+        <span class="eyebrow">⏰ 6:30 AM – 9:30 AM • Order by 10 PM</span>
         <h1 id="heroTitle">Fruit & Nut Oat Bowl</h1>
         <p id="heroDesc">Oats, high-protein milk, chia seeds, almonds, pumpkin & sunflower seeds, flaxseed, peanut butter, banana, apple & honey.</p>
         <div class="hero-meta">
@@ -315,7 +326,8 @@
         </div>
         <div class="size-row" id="heroSizes"></div>
         <p class="cust-note">Same takeaway prices. <strong>Rapido or Uber fare is EXTRA</strong>, paid directly to the rider on arrival.</p>
-        <button class="add-hero-btn" onclick="addHeroItem()">Add to Order →</button>
+        <button class="add-hero-btn" id="addHeroBtn" onclick="addHeroItem()">Add to Cart +</button>
+        <button class="view-cart-link" onclick="openDrawer()">View Cart & Checkout →</button>
       </div>
     </div>
 
@@ -330,17 +342,52 @@
     <div class="sec-head">
       <span>The Menu</span>
       <h2>Fresh Morning Fuel</h2>
-      <p>Click any bowl above to preview it in the showcase, or add directly below.</p>
+      <p>Tap any item below to add it to your cart. Keep browsing to add multiple bowls & sides together.</p>
     </div>
     <div class="menu-grid" id="menuGrid"></div>
+  </section>
+
+  <!-- STEP-BY-STEP ORDER PROCESS -->
+  <section class="process-band" id="process">
+    <div class="section">
+      <div class="sec-head">
+        <span>Simple Ordering</span>
+        <h2>How It Works (Step by Step)</h2>
+        <p>Fresh breakfast prepared and sent right at your preferred morning time between 6:30 AM and 9:30 AM.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3>Pick Your Items</h3>
+          <p>Browse our bowls & protein sides, choose your size (Regular / Large), and add everything you want to your cart.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>Choose Your Time</h3>
+          <p>Inside the cart, pick your exact preferred morning time slot between <strong>6:30 AM – 9:30 AM</strong> (pickup or delivery).</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>Pin Your Location</h3>
+          <p>For Rapido / Uber delivery, tap <strong>Pin My Current Location (GPS)</strong> so we can book the rider directly to your doorstep.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <h3>Confirm on WhatsApp</h3>
+          <p>Send your order summary to WhatsApp (by 10 PM for next morning). Zero packing fee — Rapido/Uber fare paid directly to the rider.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <footer>
     <strong>PMnutribowl</strong>
     Healthy • Fresh • Fuel • Nallacheruvu Park, Kukatpally, Hyderabad<br />
-    Timings: 6:00 AM – 10:30 AM • WhatsApp: <a href="tel:+917659827819">7659827819</a> • Instagram: <a href="https://instagram.com/pmnutribowl" target="_blank">@pmnutribowl</a>
-    <div class="credit">Website crafted by <strong>Kruthik Roshan</strong></div>
+    Timings: 6:30 AM – 9:30 AM • WhatsApp: <a href="tel:+917659827819">7659827819</a> • Instagram: <a href="https://instagram.com/pmnutribowl" target="_blank">@pmnutribowl</a>
   </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">✓ Added to cart!</div>
 
   <!-- Cart Drawer -->
   <div class="overlay" id="overlay" onclick="if(event.target===this) closeDrawer()">
@@ -353,6 +400,19 @@
       <div class="mode-grid">
         <button class="mode-btn active" id="btnPickup" onclick="setMode('pickup')">🏃 Stall Pickup</button>
         <button class="mode-btn" id="btnRapido" onclick="setMode('rapido')">🛵 Rapido / Uber</button>
+      </div>
+
+      <div class="fg">
+        <label>Preferred Time (6:30 AM – 9:30 AM)</label>
+        <select id="prefTime">
+          <option value="6:30 AM">6:30 AM</option>
+          <option value="7:00 AM">7:00 AM</option>
+          <option value="7:30 AM" selected>7:30 AM</option>
+          <option value="8:00 AM">8:00 AM</option>
+          <option value="8:30 AM">8:30 AM</option>
+          <option value="9:00 AM">9:00 AM</option>
+          <option value="9:30 AM">9:30 AM</option>
+        </select>
       </div>
 
       <div id="rapidoFields" style="display:none;">
@@ -430,6 +490,15 @@
     const cart = {};
     let mode = "pickup";
     let pinnedMapUrl = "";
+    let toastTimer;
+
+    function showToast(text) {
+      const t = document.getElementById("toast");
+      t.textContent = text;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+    }
 
     function selectSlide(i) {
       activeIdx = i;
@@ -475,14 +544,24 @@
     }
 
     function addHeroItem() {
-      addToCart(ITEMS[activeIdx].id, activeSizeIdx);
-      openDrawer();
+      const item = ITEMS[activeIdx];
+      const v = item.variants[activeSizeIdx];
+      addToCart(item.id, activeSizeIdx);
+      const btn = document.getElementById("addHeroBtn");
+      btn.classList.add("added");
+      btn.textContent = `✓ Added ${v.label}! Add More`;
+      setTimeout(() => {
+        btn.classList.remove("added");
+        btn.textContent = "Add to Cart +";
+      }, 1400);
     }
 
     function addToCart(id, vIdx) {
       const k = `${id}|${vIdx}`;
       cart[k] = (cart[k] || 0) + 1;
+      const item = ITEMS.find(x => x.id === id);
       updateCartUI();
+      showToast(`✓ Added ${item.name} — tap Cart to checkout`);
     }
 
     function chgQty(k, d) {
@@ -520,7 +599,7 @@
     function renderMenuGrid() {
       document.getElementById("menuGrid").innerHTML = ITEMS.map((item, idx) => `
         <article class="m-card" style="background: linear-gradient(155deg, ${item.soft}, ${item.bg});">
-          <img src="${item.img}" alt="${item.name}" loading="lazy" onclick="selectSlide(${idx}); window.scrollTo(0,0);" style="cursor:pointer;" />
+          <img src="${item.img}" alt="${item.name}" loading="lazy" onclick="selectSlide(${idx}); window.scrollTo(0,0);" />
           <h3>${item.name}</h3>
           <p>${item.desc}</p>
           <div class="m-foot">
@@ -572,7 +651,9 @@
         total += v.price * qty;
         msg += `• ${qty}x ${item.name} (${v.label}) — ₹${v.price * qty}\n`;
       });
-      msg += `━━━━━━━━━━━━━━━━\nPacking / Extra: ₹0 (FREE)\n*Order Total: ₹${total}*\n\n`;
+      const prefTime = document.getElementById("prefTime").value;
+      msg += `━━━━━━━━━━━━━━━━\nPacking / Extra: ₹0 (FREE)\n*Order Total: ₹${total}*\n`;
+      msg += `⏰ *Preferred Time:* ${prefTime}\n\n`;
       if (mode === "rapido") {
         const name = document.getElementById("custName").value.trim() || "Not provided";
         const addr = document.getElementById("custAddr").value.trim() || "See pinned GPS location";
